@@ -19,9 +19,20 @@ class UpdateNotesScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildVersionCard(
+              version: 'Ver.1.2.7',
+              date: 'Desember 2026',
+              isLatest: true,
+              changes: [
+                'Kolom Input Khusus FWA 199k (50 Mbps): Menambahkan kolom input terpisah di kalkulator untuk paket FWA 50 Mbps Rp 199.000 (harga sebelum PPN / Rp 220.890 incl. PPN) yang bernilai Rp 0 pada Product Mix (sama dengan kategori F0) namun tetap terhitung dalam Total SA.',
+                'Penyesuaian Ambang Batas FWA (Harga Sebelum PPN): Meluruskan acuan ambang insentif FWA agar mengikuti harga dasar sebelum PPN (FWA ≥ Rp 219.000 mendapat bonus +Rp 50.000/aktivasi; FWA < Rp 219.000 masuk kategori F0).',
+                'Pembaruan Panduan & Edit Histori: Menyelaraskan tabel panduan insentif dan label edit histori dengan ketentuan harga FWA sebelum PPN.',
+              ],
+            ),
+            const SizedBox(height: 16),
+            _buildVersionCard(
               version: 'Ver.1.2.5',
               date: 'November 2026',
-              isLatest: true,
+              isLatest: false,
               changes: [
                 'Fitur Baru "Peta Cluster" (KMZ Viewer per Cluster): Sales kini dapat membuka peta teknis rancangan cluster FTTH langsung dari file KMZ per cluster, lengkap dengan visualisasi titik ODP, rute kabel distribusi, dan boundary area.',
                 'Dukungan Penuh Offline Caching: File KMZ dan katalog cluster disimpan di memori lokal secara otomatis sehingga seluruh peta cluster dapat dibuka di lapangan tanpa sinyal internet.',

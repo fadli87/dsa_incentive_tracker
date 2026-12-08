@@ -3,8 +3,8 @@ class AppConstants {
   AppConstants._();
 
   static const String appName = 'DSA XL Satu Handbook';
-  static const String appVersion = 'v1.2.6';
-  static const String appVersionDisplay = 'Ver.1.2.6';
+  static const String appVersion = 'v1.2.7';
+  static const String appVersionDisplay = 'Ver.1.2.7';
 
   /// Menampilkan fitur Data SA (Data Pelanggan) dan Data SA Tim.
   /// Dinonaktifkan sesuai permintaan pengguna / privasi data.
