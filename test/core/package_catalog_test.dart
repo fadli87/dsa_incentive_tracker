@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dsa_incentive_tracker/core/catalog/package_catalog.dart';
 import 'package:dsa_incentive_tracker/core/engine/incentive_bucket.dart';
@@ -30,6 +31,24 @@ void main() {
 
       final fwaHero = PackageCatalog.findById('fwa-hero-100-mbps')!;
       expect(IncentiveBucket.forPackage(fwaHero), equals(IncentiveBucket.fwa));
+
+      // FWA 50 Mbps Rp 199.000 (sebelum PPN / Rp 220.890 incl. PPN) < 219k -> f0 (Rp 0)
+      const fwa50Mbps = CatalogPackage(
+        id: 'fwa-50-mbps',
+        tab: 1,
+        title: 'FWA 50 Mbps',
+        speedMbps: 50,
+        speedLabel: '50 Mbps',
+        type: 'FWA Outdoor',
+        tag: 'Ekonomis',
+        tagColor: Color(0xFF002B66),
+        price: 199000,
+        installation: 'GRATIS',
+        isFreeInstall: true,
+        features: ['Kecepatan 50 Mbps'],
+      );
+      expect(IncentiveBucket.forPackage(fwa50Mbps), equals(IncentiveBucket.f0));
+      expect(IncentiveBucket.getBaseCommission(IncentiveBucket.f0), equals(0.0));
 
       final ftth250 = PackageCatalog.findById('ftth-hero-250-mbps')!;
       expect(IncentiveBucket.forPackage(ftth250), equals(IncentiveBucket.f50));

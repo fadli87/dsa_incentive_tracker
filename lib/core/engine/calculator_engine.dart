@@ -410,6 +410,7 @@ class CalculatorEngine {
     PositionType position = PositionType.elite,
     String city = defaultCity,
     required int f0,
+    int fwa199 = 0,
     required int f50,
     required int f100,
     required int f125,
@@ -427,7 +428,7 @@ class CalculatorEngine {
     int baselineActiveSubs = 0,
     int currentActiveSubs = 0,
   }) {
-    final int totalSa = f0 + f50 + f100 + f125 + f200 + fwa + p35 + p6;
+    final int totalSa = f0 + fwa199 + f50 + f100 + f125 + f200 + fwa + p35 + p6;
 
     final double pmBase = (f50 * 50000.0) +
         (f100 * 100000.0) +
@@ -674,6 +675,7 @@ class CalculatorEngine {
     PositionType position = PositionType.elite,
     String city = defaultCity,
     required int f0,
+    int fwa199 = 0,
     required int f50,
     required int f100,
     required int f125,
@@ -687,6 +689,7 @@ class CalculatorEngine {
       position: position,
       city: city,
       f0: f0,
+      fwa199: fwa199,
       f50: f50,
       f100: f100,
       f125: f125,

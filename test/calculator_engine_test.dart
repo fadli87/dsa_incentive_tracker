@@ -769,5 +769,37 @@ void main() {
       );
       expect(resNov.graduation.totalBonus, 1800000.0);
     });
+
+    test('FWA 199k (50 Mbps sblm PPN) dihitung sama dengan F0 (Rp 0 Product Mix, tetap masuk total SA)', () {
+      final resFwa199 = CalculatorEngine.calculateDetailed(
+        position: PositionType.elite,
+        f0: 1,
+        fwa199: 3,
+        f50: 0,
+        f100: 0,
+        f125: 0,
+        f200: 0,
+        fwa: 0,
+        p35: 0,
+        p6: 0,
+      );
+      final resEquivalentF0 = CalculatorEngine.calculateDetailed(
+        position: PositionType.elite,
+        f0: 4,
+        f50: 0,
+        f100: 0,
+        f125: 0,
+        f200: 0,
+        fwa: 0,
+        p35: 0,
+        p6: 0,
+      );
+
+      expect(resFwa199.totalSa, 4);
+      expect(resFwa199.pmBase, 0.0);
+      expect(resFwa199.specialInc, 0.0);
+      expect(resFwa199.progInc, resEquivalentF0.progInc);
+      expect(resFwa199.grandTotal, resEquivalentF0.grandTotal);
+    });
   });
 }

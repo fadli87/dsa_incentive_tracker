@@ -25,12 +25,12 @@ class _EditHistoryScreenState extends ConsumerState<EditHistoryScreen> {
   );
 
   late final Map<String, String> labels = {
-    'f0': 'FTTH < 229',
+    'f0': 'FTTH < 229 / FWA < 219',
     'f50': 'FTTH ${scheme.ftth50Range}',
     'f100': 'FTTH ${scheme.ftth100Range}',
     'f125': 'FTTH ${scheme.ftth125Range}',
     'f200': 'FTTH ≥ 600',
-    'fwa': 'FWA ≥ 219k / 220.890',
+    'fwa': 'FWA ≥ 219 (sblm PPN)',
     'p35': 'PXGY 3–5 Bln',
     'p6': 'PXGY ≥ 6 Bln',
   };

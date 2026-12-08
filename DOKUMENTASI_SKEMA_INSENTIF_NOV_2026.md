@@ -74,28 +74,34 @@ Insentif dasar per SA untuk FTTH tetap Rp 0 / Rp 50.000 / Rp 100.000 / Rp 125.00
 
 | Bucket | September / Oktober 2026 | November 2026 | Insentif / SA | Dampak Penjualan |
 |---|---|---|---|---|
-| **f0** | `< Rp 229.000` | `< Rp 229.000` | Rp 0 | Paket di bawah 229k |
+| **f0** | `< Rp 229.000` | `FTTH < Rp 229.000` / `FWA < Rp 219.000` | Rp 0 | Termasuk FWA 50 Mbps (Rp 199.000 sblm PPN) |
 | **f50** | `Rp 229.000 – Rp 299.999` | `Rp 229.000 – Rp 289.999` | Rp 50.000 | - |
 | **f100** | `Rp 300.000 – Rp 399.999` | `Rp 290.000 – Rp 389.999` | Rp 100.000 | **Paket 299k naik ke insentif Rp 100k!** |
 | **f125** | `Rp 400.000 – Rp 599.999` | `Rp 390.000 – Rp 599.999` | Rp 125.000 | **Paket 399k naik ke insentif Rp 125k!** |
 | **f200** | `≥ Rp 600.000` | `≥ Rp 600.000` | Rp 200.000 | Paket High ARPU / Bisnis |
 
-### B. Pengenalan Paket FWA Baru (Termasuk Rp 220.890)
-Harga paket FWA di lapangan adalah Rp 199.000 (sebelum PPN) atau **Rp 220.890 (setelah PPN 11%)**.
-Logika engine dirancang fleksibel agar mendukung input nett maupun gross:
+### B. Ambang Batas Paket FWA (Acuan Harga Sebelum PPN)
+Perhitungan ambang batas insentif FWA menggunakan **harga dasar sebelum PPN (basic price)**:
+- **FWA 50 Mbps Rp 199.000** (sebelum PPN / Rp 220.890 setelah PPN 11%) berada di bawah ambang Rp 219.000, sehingga **tidak mendapatkan insentif SA** dan masuk kategori **`f0` (Rp 0/aktivasi)**.
+- **FWA ≥ Rp 219.000** (sebelum PPN, misal FWA Hero 100 Mbps Rp 219.000) berhak mendapatkan bonus **`fwa` (+Rp 50.000/aktivasi)**.
 
 ```dart
-// 2. FWA (Fixed Wireless Access) - Termasuk paket Rp 199.000 nett / Rp 220.890 gross
+// 2. FWA (Fixed Wireless Access)
+// Ambang batas mengacu pada harga sebelum PPN (basic price):
+// FWA >= Rp 219.000 (sblm PPN) mendapat bonus FWA (+Rp 50.000).
+// FWA < Rp 219.000 (termasuk FWA 50 Mbps Rp 199.000 sblm PPN / Rp 220.890 incl. PPN)
+// masuk kategori F0 (Rp 0 insentif SA).
 if (typeLower.contains('fwa') || titleLower.contains('fwa')) {
-  if (pkg.price >= 199000) {
+  if (pkg.price >= 219000) {
     return fwa; // Sah mendapatkan bonus FWA +Rp 50.000/aktivasi
   }
-  return f0;
+  return f0; // Rp 0 insentif SA
 }
 ```
 
-- **Label UI:** `FWA ≥ 219k / 220.890 (+Rp 50.000/aktivasi)`
-- **Bonus:** `+Rp 50.000` per aktivasi.
+- **Label UI F0 (FTTH):** `FTTH < 229` (`Rp 0/aktivasi`)
+- **Label UI FWA 199k (Khusus):** `FWA 199k (50 Mbps)` (`Rp 0/aktivasi (sblm PPN · F0)`) — terhitung dalam `totalSa`, bernilai Rp 0 pada Product Mix (sama dengan `f0`), dan digabungkan ke `f0` saat disimpan ke histori.
+- **Label UI FWA:** `FWA ≥ 219 (sblm PPN)` (`+Rp 50.000/aktivasi`)
 
 ---
 
@@ -245,7 +251,7 @@ if (totalSa >= 7) {
 |---|---|---|
 | **Versioning Engine** | [`lib/core/engine/scheme_version.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/core/engine/scheme_version.dart) | Isolasi skema historis Sept 2026 vs Nov 2026 |
 | **Kalkulator Inti** | [`lib/core/engine/calculator_engine.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/core/engine/calculator_engine.dart) | Rumus perhitungan OJT, Pro, Elite, dan SPV |
-| **Bucket & Paket** | [`lib/core/engine/incentive_bucket.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/core/engine/incentive_bucket.dart) | Ambang batas paket FTTH dan FWA (Rp 220.890) |
+| **Bucket & Paket** | [`lib/core/engine/incentive_bucket.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/core/engine/incentive_bucket.dart) | Ambang batas paket FTTH dan FWA (acuan harga sebelum PPN) |
 | **Katalog Paket** | [`lib/core/catalog/package_catalog.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/core/catalog/package_catalog.dart) | Daftar harga resmi paket XL Satu |
 | **UI Kalkulator** | [`lib/ui/screens/calculator_screen.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/ui/screens/calculator_screen.dart) | Tampilan input aktivasi dan rincian insentif |
 | **UI Kalkulator SPV** | [`lib/ui/widgets/spv_calculator_view.dart`](file:///l:/dev_app/dsa_incentive_tracker/lib/ui/widgets/spv_calculator_view.dart) | Tampilan simulator target dan komisi supervisor |

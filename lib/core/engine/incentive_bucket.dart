@@ -31,9 +31,13 @@ class IncentiveBucket {
       return p35; // Default advance (3-4 bulan)
     }
 
-    // 2. FWA (Fixed Wireless Access) - Termasuk paket Rp 199.000 nett / Rp 220.890 gross
+    // 2. FWA (Fixed Wireless Access)
+    // Ambang batas mengacu pada harga sebelum PPN (basic price):
+    // FWA >= Rp 219.000 (sblm PPN) mendapat bonus FWA (+Rp 50.000).
+    // FWA < Rp 219.000 (termasuk FWA 50 Mbps Rp 199.000 sblm PPN / Rp 220.890 incl. PPN)
+    // masuk kategori F0 (Rp 0 insentif SA).
     if (typeLower.contains('fwa') || titleLower.contains('fwa')) {
-      if (pkg.price >= 199000) {
+      if (pkg.price >= 219000) {
         return fwa;
       }
       return f0;
@@ -81,7 +85,7 @@ class IncentiveBucket {
   }) {
     switch (bucketCode) {
       case f0:
-        return 'FTTH < 229K (Rp 0)';
+        return 'FTTH < 229K / FWA < 219K (Rp 0)';
       case f50:
         return 'FTTH ${scheme.ftth50Range}K (Rp 50K)';
       case f100:
@@ -91,7 +95,7 @@ class IncentiveBucket {
       case f200:
         return 'FTTH ≥ 600K (Rp 200K)';
       case fwa:
-        return 'FWA ≥ 219K / 220.890 (+Rp 50K)';
+        return 'FWA ≥ 219K (+Rp 50K)';
       case p35:
         return 'PXGY 3–5 Bulan (Rp 125K)';
       case p6:
@@ -108,7 +112,7 @@ class IncentiveBucket {
   }) {
     switch (bucketCode) {
       case f0:
-        return 'FTTH < Rp 229.000';
+        return 'FTTH < Rp 229.000 / FWA < Rp 219.000';
       case f50:
         return 'FTTH ${scheme.ftth50Full}';
       case f100:

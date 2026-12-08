@@ -31,6 +31,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     super.initState();
     _controllers = {
       'f0': TextEditingController(),
+      'fwa199': TextEditingController(),
       'f50': TextEditingController(),
       'f100': TextEditingController(),
       'f125': TextEditingController(),
@@ -366,7 +367,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                       Text('⚡', style: TextStyle(fontSize: 16)),
                       SizedBox(width: 6),
                       Text(
-                        'BONUS FWA & PXGY',
+                        'PRODUK FWA & PXGY',
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.bold,
@@ -378,7 +379,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   ),
                   const SizedBox(height: 12),
                   _buildInputRow(
-                      'FWA ≥ 219k / 220.890', '+Rp 50.000/aktivasi', 'fwa', notifier),
+                      'FWA 199k (50 Mbps)', 'Rp 0/aktivasi (sblm PPN · F0)', 'fwa199', notifier),
+                  _buildInputRow(
+                      'FWA ≥ 219 (sblm PPN)', '+Rp 50.000/aktivasi', 'fwa', notifier),
                   _buildInputRow('PXGY 3–5 Bln', 'PM 125k + Spec 125k', 'p35',
                        notifier),
                   _buildInputRow('PXGY ≥ 6 Bln', 'PM 150k + Spec 150k', 'p6',
@@ -878,7 +881,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 specialInc: result.specialInc,
                 monthlySubtotal: result.monthlySubtotal,
                 grandTotal: result.grandTotal,
-                f0: int.tryParse(_controllers['f0']!.text) ?? 0,
+                f0: (int.tryParse(_controllers['f0']!.text) ?? 0) +
+                    (int.tryParse(_controllers['fwa199']!.text) ?? 0),
                 f50: int.tryParse(_controllers['f50']!.text) ?? 0,
                 f100: int.tryParse(_controllers['f100']!.text) ?? 0,
                 f125: int.tryParse(_controllers['f125']!.text) ?? 0,

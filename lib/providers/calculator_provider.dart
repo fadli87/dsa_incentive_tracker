@@ -7,7 +7,7 @@ class CalculatorState {
   final String city;
 
   // DSA Inputs
-  final int f0, f50, f100, f125, f200, fwa, p35, p6;
+  final int f0, fwa199, f50, f100, f125, f200, fwa, p35, p6;
   final bool leadsFromDtd;
   final int dsaM3Baseline;
   final int dsaM3Surviving;
@@ -43,6 +43,7 @@ class CalculatorState {
     this.position = PositionType.elite,
     this.city = CalculatorEngine.defaultCity,
     this.f0 = 0,
+    this.fwa199 = 0,
     this.f50 = 0,
     this.f100 = 0,
     this.f125 = 0,
@@ -84,6 +85,7 @@ class CalculatorState {
     PositionType? position,
     String? city,
     int? f0,
+    int? fwa199,
     int? f50,
     int? f100,
     int? f125,
@@ -122,6 +124,7 @@ class CalculatorState {
 
     // DSA
     final newF0 = f0 ?? this.f0;
+    final newFwa199 = fwa199 ?? this.fwa199;
     final newF50 = f50 ?? this.f50;
     final newF100 = f100 ?? this.f100;
     final newF125 = f125 ?? this.f125;
@@ -143,6 +146,7 @@ class CalculatorState {
       position: newPosition,
       city: newCity,
       f0: newF0,
+      fwa199: newFwa199,
       f50: newF50,
       f100: newF100,
       f125: newF125,
@@ -206,6 +210,7 @@ class CalculatorState {
       position: newPosition,
       city: newCity,
       f0: newF0,
+      fwa199: newFwa199,
       f50: newF50,
       f100: newF100,
       f125: newF125,
@@ -255,6 +260,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
       position: initialPos,
       city: initialCity,
       f0: 0,
+      fwa199: 0,
       f50: 0,
       f100: 0,
       f125: 0,
@@ -301,6 +307,9 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
     switch (field) {
       case 'f0':
         state = state.copyWith(f0: value);
+        break;
+      case 'fwa199':
+        state = state.copyWith(fwa199: value);
         break;
       case 'f50':
         state = state.copyWith(f50: value);
@@ -484,6 +493,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
   void reset() {
     state = state.copyWith(
       f0: 0,
+      fwa199: 0,
       f50: 0,
       f100: 0,
       f125: 0,

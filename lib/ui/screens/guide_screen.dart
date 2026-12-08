@@ -171,12 +171,12 @@ class GuideScreen extends StatelessWidget {
             _buildTierTable(
               headers: ['Plan Tiering / Paket', 'Insentif / SA'],
               rows: [
-                ['FTTH < Rp 229.000', 'Rp 0'],
+                ['FTTH < Rp 229.000 / FWA < Rp 219.000 (incl. FWA 50 Mbps 199k)', 'Rp 0'],
                 ['FTTH ${SchemeVersion.latest.ftth50Full}', 'Rp 50.000'],
                 ['FTTH ${SchemeVersion.latest.ftth100Full}', 'Rp 100.000'],
                 ['FTTH ${SchemeVersion.latest.ftth125Full}', 'Rp 125.000'],
                 ['FTTH ≥ Rp 600.000', 'Rp 200.000'],
-                ['FWA Regular (≥ Rp 219.000 / Rp 220.890)', 'Rp 50.000'],
+                ['FWA Regular (≥ Rp 219.000 sblm PPN)', 'Rp 50.000'],
               ],
             ),
             const SizedBox(height: 10),
